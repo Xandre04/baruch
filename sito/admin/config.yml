@@ -35,6 +35,98 @@ slug:
   clean_accents: true
 
 collections:
+  # ---------------------------------------------------------------- Home
+  - name: home
+    label: Home
+    description: La frase sotto "illustrare mondi" e i tre bottoni (Illustro, Insegno, Creo oggetti) che aprono una scheda breve con le informazioni pratiche.
+    files:
+      - name: home
+        label: Frase e bottoni della home
+        file: contenuti/home.json
+        fields:
+          - name: frase
+            label: Frase sotto "illustrare mondi"
+            widget: text
+            required: false
+            hint: "Si legge in maiuscolo. Vai a capo dove vuoi che vada a capo nella pagina."
+          - name: bottoni
+            label: Bottoni
+            label_singular: bottone
+            widget: list
+            required: false
+            summary: "{{fields.titolo}}"
+            fields:
+              - name: titolo
+                label: Nome del bottone
+                widget: string
+                hint: "Per esempio Illustro. Si legge sotto il bottone e in cima alla scheda."
+              - name: scritta
+                label: Nome scritto a mano (immagine)
+                widget: image
+                required: false
+                choose_url: false
+                hint: "Facoltativo. Se carichi la scritta disegnata (PNG con lo sfondo trasparente), compare al posto del nome scritto dal computer."
+              - name: frase
+                label: Frase in apertura
+                widget: text
+                required: false
+                hint: "La frase in terracotta all'inizio della scheda."
+              - name: testo
+                label: Informazioni
+                widget: markdown
+                required: false
+                modes: [rich_text]
+                buttons: [heading-two, bold, italic, link, bulleted-list]
+                editor_components: []
+                hint: "Usa il titoletto (H2) per le parti, per esempio Cosa posso fare per te o Come lavoriamo."
+              - name: foto
+                label: Foto
+                label_singular: foto
+                widget: list
+                required: false
+                summary: "{{fields.alt}}"
+                hint: "Compaiono in fila nella scheda, sotto le informazioni; si ingrandiscono con un clic."
+                fields:
+                  - name: immagine
+                    label: Foto
+                    widget: image
+                    choose_url: false
+                  - name: alt
+                    label: Cosa si vede nella foto
+                    widget: string
+                    required: false
+              - name: pulsanti
+                label: Pulsanti in fondo alla scheda
+                label_singular: pulsante
+                widget: list
+                required: false
+                summary: "{{fields.testo}}"
+                fields:
+                  - name: testo
+                    label: Testo del pulsante
+                    widget: string
+                    hint: "Per esempio Scrivimi."
+                  - name: porta_a
+                    label: Porta a
+                    widget: select
+                    default: contatti
+                    options:
+                      - { label: "Contatti", value: contatti }
+                      - { label: "Diario", value: diario }
+                      - { label: "Mondi illustrati", value: mondi-illustrati }
+                      - { label: "Le avventure di Baruch", value: le-avventure-di-baruch }
+                      - { label: "Come fiori selvatici", value: come-fiori-selvatici }
+                      - { label: "Costruire con Baruch", value: costruire-con-baruch }
+                      - { label: "Le cose magiche di Baruch", value: le-cose-magiche-di-baruch }
+                      - { label: "Collaborazioni", value: collaborazioni }
+                      - { label: "Chi è Baruch", value: chi }
+                      - { label: "Un altro indirizzo (scrivilo sotto)", value: indirizzo }
+                  - name: indirizzo
+                    label: Indirizzo
+                    widget: string
+                    required: false
+                    hint: "Solo se in Porta a hai scelto Un altro indirizzo: per esempio un modulo di iscrizione."
+
   # ---------------------------------------------------------------- Lavori in corso
   - name: adesso
     label: Lavori in corso

@@ -13,7 +13,7 @@
   <link rel="preload" href="assets/fonts/kalam-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/fonts.css?v=d079829f">
   <link rel="stylesheet" href="assets/css/icone.css?v=a9ea510f">
-  <link rel="stylesheet" href="assets/css/style.css?v=4a6c37f9">
+  <link rel="stylesheet" href="assets/css/style.css?v=7ad1e563">
   <link rel="preload" as="image" href="assets/img/ui/hero.webp" imagesrcset="assets/img/ui/hero-1100.webp 1100w, assets/img/ui/hero.webp 2200w" imagesizes="100vw">
 </head>
 <body id="top" class="pagina-home">
@@ -67,10 +67,50 @@
     <div class="hero-spazio" aria-hidden="true"></div>
 
     <div class="copertura">
-      <div class="presentazione reveal">
-        <p>Illustrazioni, personaggi e pattern<br>per la cartoleria, l’infanzia e la casa.</p>
-        <a class="entry__more" href="collaborazioni/index.html">Collaborazioni per le aziende <i class="ph-bold ph-arrow-right" aria-hidden="true"></i></a>
-      </div>
+      <section class="servizi" aria-label="Cosa faccio" data-servizi>
+        <p class="servizi__frase reveal">Storie disegnate, tracce di natura<br>e oggetti dipinti a mano</p>
+        <ul class="servizi__bottoni">
+          <li><button class="servizi__bottone reveal" style="--d:0.0s" type="button" aria-expanded="false" aria-controls="servizio-illustro"><img class="servizi__tondo" src="assets/img/ui/bottone-servizi.webp" alt="" width="242" height="238"><span class="servizi__nome">Illustro</span></button></li>
+          <li><button class="servizi__bottone reveal" style="--d:0.1s" type="button" aria-expanded="false" aria-controls="servizio-insegno"><img class="servizi__tondo" src="assets/img/ui/bottone-servizi.webp" alt="" width="242" height="238"><span class="servizi__nome">Insegno</span></button></li>
+          <li><button class="servizi__bottone reveal" style="--d:0.2s" type="button" aria-expanded="false" aria-controls="servizio-creo-oggetti"><img class="servizi__tondo" src="assets/img/ui/bottone-servizi.webp" alt="" width="242" height="238"><span class="servizi__nome">Creo oggetti</span></button></li>
+        </ul>
+        <div class="servizi__schede">
+          <div class="servizio" id="servizio-illustro" role="region" aria-label="Illustro">
+            <h2 class="servizio__titolo"><span class="servizio__nome">Illustro</span></h2>
+            <p class="servizio__frase">Disegno storie, personaggi e piccoli mondi per chi ha qualcosa da raccontare.</p>
+            <h3>Cosa posso fare per te</h3>
+            <ul><li>Libri e storie illustrate</li><li>Locandine, calendari e segnalibri per eventi, teatri e associazioni</li><li>Personaggi e pattern per cartoleria, tessuti e prodotti per bambini</li><li>Un disegno da regalare: un ritratto, una scena, la casa, un animale, un ricordo, disegnato apposta per qualcuno</li></ul>
+            <h3>Come lavoriamo</h3>
+            <p>Mi racconti l’idea, ti porto qualche bozzetto, scegliamo insieme la strada e ti consegno i file pronti per la stampa.</p>
+            <p>Per un disegno da regalare: mi racconti la persona o il momento, io lo disegno e te lo consegno pronto da incorniciare.</p>
+            <p>Uso acquerello, acrilico, pastelli e digitale.</p>
+            <p class="servizio__pulsanti"><a class="cta" href="contatti/index.html">Scrivimi</a><a class="cta" href="diario/mondi-illustrati/index.html">Guarda tutti i lavori</a></p>
+            <button class="servizio__chiudi icon-btn" type="button" aria-label="Chiudi" data-chiudi><i class="ph-bold ph-x" aria-hidden="true"></i></button>
+          </div>
+          <div class="servizio" id="servizio-insegno" role="region" aria-label="Insegno">
+            <h2 class="servizio__titolo"><span class="servizio__nome">Insegno</span></h2>
+            <p class="servizio__frase">Disegnare è un modo di guardare. Lo insegno con calma e con le mani sporche di colore.</p>
+            <h3>Per i bambini</h3>
+            <p>Laboratori per scuole, biblioteche, feste ed eventi.</p>
+            <h3>Per gli adulti</h3>
+            <p>Corsi di disegno, anche per chi non ha mai preso in mano una matita.</p>
+            <h3>Sei una scuola, una biblioteca o organizzi un evento?</h3>
+            <p>Scrivimi e prepariamo insieme il laboratorio.</p>
+            <p class="servizio__pulsanti"><a class="cta" href="contatti/index.html">Scrivimi</a><a class="cta" href="diario/costruire-con-baruch/index.html">I laboratori nel diario</a></p>
+            <button class="servizio__chiudi icon-btn" type="button" aria-label="Chiudi" data-chiudi><i class="ph-bold ph-x" aria-hidden="true"></i></button>
+          </div>
+          <div class="servizio" id="servizio-creo-oggetti" role="region" aria-label="Creo oggetti">
+            <h2 class="servizio__titolo"><span class="servizio__nome">Creo oggetti</span></h2>
+            <p class="servizio__frase">Mobili, ceramiche e oggetti dipinti a mano: pezzi unici che portano un po’ del mio sguardo nelle case.</p>
+            <h3>Cosa posso fare per te</h3>
+            <ul><li>Mobili decorati: armadi, comodini, sedie, nuovi o ritrovati</li><li>Ceramiche: tazze, ciotole, piccoli oggetti</li><li>Su misura: raccontami la stanza o la persona a cui è destinato</li></ul>
+            <h3>Come si ordina</h3>
+            <p>Mi scrivi, pensiamo insieme il soggetto e io lo dipingo. Ogni pezzo è unico.</p>
+            <p class="servizio__pulsanti"><a class="cta" href="contatti/index.html">Scrivimi</a><a class="cta" href="diario/le-cose-magiche-di-baruch/index.html">Guarda i lavori</a></p>
+            <button class="servizio__chiudi icon-btn" type="button" aria-label="Chiudi" data-chiudi><i class="ph-bold ph-x" aria-hidden="true"></i></button>
+          </div>
+        </div>
+      </section>
       <section class="lavori" id="lavori-in-corso" aria-labelledby="lavori-titolo" data-annunci="3">
         <h2 class="lavori__intestazione reveal" id="lavori-titolo">
           <img class="lavori__disegno" src="assets/img/ui/portapenne.webp" alt="" width="360" height="560"> Lavori in corso
@@ -157,6 +197,6 @@
     </div>
     <p class="lightbox__caption" aria-live="polite"></p>
   </dialog>
-  <script src="assets/js/main.js?v=f57b9d93" defer></script>
+  <script src="assets/js/main.js?v=477b6246" defer></script>
 </body>
 </html>

@@ -127,6 +127,32 @@ if (filtro) {
   applica(decodeURIComponent(location.hash.slice(1)) || "tutte");
 }
 
+/* ---------- Home: i tre bottoni Illustro, Insegno, Creo oggetti ----------
+   Un bottone apre la sua scheda sotto la fila e chiude le altre; ricliccandolo si richiude. */
+const servizi = document.querySelector("[data-servizi]");
+if (servizi) {
+  const bottoni = [...servizi.querySelectorAll("[aria-controls]")];
+  const apri = (b) => {
+    bottoni.forEach((x) => {
+      const aperto = x === b && x.getAttribute("aria-expanded") !== "true";
+      x.setAttribute("aria-expanded", aperto);
+      const scheda = document.getElementById(x.getAttribute("aria-controls"));
+      scheda.classList.toggle("aperto", aperto);
+      if (aperto) {
+        const r = scheda.getBoundingClientRect();
+        if (r.bottom > innerHeight) scheda.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "nearest" });
+      }
+    });
+  };
+  bottoni.forEach((b) => b.addEventListener("click", () => apri(b)));
+  servizi.querySelectorAll("[data-chiudi]").forEach((c) =>
+    c.addEventListener("click", () => {
+      const b = bottoni.find((x) => x.getAttribute("aria-expanded") === "true");
+      if (b) { apri(b); b.focus(); }
+    })
+  );
+}
+
 /* ---------- Lightbox (galleria e diario) ---------- */
 const box = document.getElementById("lightbox");
 if (box) {

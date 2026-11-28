@@ -9,7 +9,7 @@ import re
 from pathlib import Path
 from urllib.parse import quote as url_quote
 
-from contenuti import (IMG_MD, accogli_caricamenti, annunci, articoli, blocchi, collaborazioni, immagine, in_linea,
+from contenuti import (IMG_MD, accogli_caricamenti, annunci, articoli, blocchi, collaborazioni, home, immagine, in_linea,
                        link_sicuro, nome_sito, opere, pdf, prepara_immagini)
 from diario import SEZIONI
 
@@ -380,6 +380,77 @@ def fascia_adesso():
 """
 
 
+def porta_a(p):
+    """Dove porta un pulsante dentro un bottone della home: una pagina del sito o un indirizzo scritto a mano."""
+    dove = p.get("porta_a") or "contatti"
+    if dove == "indirizzo":
+        return link_sicuro(p.get("indirizzo"))
+    if dove in SEZ:
+        return url_sezione(dove)
+    return {"contatti": CONTATTI, "diario": DIARIO, "collaborazioni": COLLAB, "chi": CHI}.get(dove, CONTATTI)
+
+
+def scritta(b, cls):
+    """Il nome del bottone: la scritta a mano di Caterina se c'è, altrimenti il titolo in Kalam."""
+    if b.get("scritta"):
+        i = immagine(b["scritta"])
+        return f'<img class="{cls} {cls}--disegno" src="{i["piccola"]}" alt="{html.escape(b["titolo"])}" width="{i["w"]}" height="{i["h"]}">'
+    return f'<span class="{cls}">{html.escape(b["titolo"])}</span>'
+
+
+NUOVA = ' target="_blank" rel="noopener"'
+
+
+def servizi():
+    """Home: la frase sotto "illustrare mondi" e i tre bottoni (Illustro, Insegno, Creo oggetti).
+    Un bottone apre sotto di sé una scheda breve con le informazioni pratiche, senza cambiare pagina."""
+    h = home()
+    righe = [html.escape(r.strip()) for r in (h.get("frase") or "").splitlines() if r.strip()]
+    frase = f'        <p class="servizi__frase reveal">{"<br>".join(righe)}</p>\n' if righe else ""
+    if not h["bottoni"]:
+        return f'      <section class="servizi">\n{frase}      </section>\n' if frase else ""
+    bottoni, schede = [], []
+    for n, b in enumerate(h["bottoni"]):
+        sid = f"servizio-{nome_sito(b['titolo'])}"
+        bottoni.append(
+            f'          <li><button class="servizi__bottone reveal" style="--d:{n * 0.1:.1f}s" type="button" aria-expanded="false" aria-controls="{sid}">'
+            f'<img class="servizi__tondo" src="assets/img/ui/bottone-servizi.webp" alt="" width="242" height="238">'
+            f'{scritta(b, "servizi__nome")}</button></li>')
+        righe_scheda = [f'            <h2 class="servizio__titolo">{scritta(b, "servizio__nome")}</h2>']
+        if b.get("frase"):
+            righe_scheda.append(f'            <p class="servizio__frase">{html.escape(b["frase"])}</p>')
+        for blk in blocchi(b.get("testo")):
+            if blk[0] != "img":
+                tag = {"h": "h3", "q": "p"}.get(blk[0], blk[0])
+                righe_scheda.append(f"            <{tag}>{blk[1]}</{tag}>")
+        if b["foto"]:
+            righe_scheda.append('            <div class="servizio__foto">')
+            for f in b["foto"]:   # come foto_cliccabile(), che è definita più in basso
+                alt = f.get("alt") or ""
+                righe_scheda.append(f'              <button class="art-fig" type="button" data-full="{immagine(f["immagine"])["grande"]}" data-title="{html.escape(alt)}">'
+                                    f'{pic(f["immagine"], alt, sizes="(max-width: 760px) 45vw, 260px")}</button>')
+            righe_scheda.append("            </div>")
+        link = [(porta_a(p), html.escape(p["testo"])) for p in b["pulsanti"]]
+        link = [(u, t) for u, t in link if u]
+        if link:
+            righe_scheda.append('            <p class="servizio__pulsanti">' + "".join(
+                f'<a class="cta" href="{u}"{NUOVA if u.startswith("http") else ""}>{t}</a>' for u, t in link) + "</p>")
+        righe_scheda.append('            <button class="servizio__chiudi icon-btn" type="button" aria-label="Chiudi" data-chiudi>'
+                            '<i class="ph-bold ph-x" aria-hidden="true"></i></button>')
+        schede.append(f'          <div class="servizio" id="{sid}" role="region" aria-label="{html.escape(b["titolo"])}">\n'
+                      + "\n".join(righe_scheda) + "\n          </div>")
+    nl = "\n"
+    return f"""      <section class="servizi" aria-label="Cosa faccio" data-servizi>
+{frase}        <ul class="servizi__bottoni">
+{nl.join(bottoni)}
+        </ul>
+        <div class="servizi__schede">
+{nl.join(schede)}
+        </div>
+      </section>
+"""
+
+
 def griglia_sezioni():
     tiles = "\n".join(
         f"""      <a class="diary-item tile tile--{k} reveal" style="--d:{i * 0.08:.2f}s" href="{url_sezione(k)}">
@@ -391,11 +462,7 @@ def griglia_sezioni():
     # "copertura": il foglio che, scorrendo, sale sopra l'immagine principale ferma
     return f"""
     <div class="copertura">
-      <div class="presentazione reveal">
-        <p>Illustrazioni, personaggi e pattern<br>per la cartoleria, l’infanzia e la casa.</p>
-        <a class="entry__more" href="{COLLAB}">Collaborazioni per le aziende <i class="ph-bold ph-arrow-right" aria-hidden="true"></i></a>
-      </div>
-{fascia_adesso()}      <nav class="home-sezioni" aria-label="Le sezioni del diario">
+{servizi()}{fascia_adesso()}      <nav class="home-sezioni" aria-label="Le sezioni del diario">
 {tiles}
       </nav>
     </div>
