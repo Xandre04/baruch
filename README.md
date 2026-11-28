@@ -16,7 +16,7 @@ Il sito di **Caterina Santambrogio**, illustratrice (Pordenone). Lo segue **Vale
 ## Pagine del sito
 
 - **Home** (`sito/index.html`): l'immagine principale con "Baruch · illustrare mondi" resta ferma e la pagina le scorre sopra ("sipario"). Sotto:
-  - due righe per le aziende con il link a Collaborazioni;
+  - la frase "Storie disegnate, tracce di natura e oggetti dipinti a mano" e i tre bottoni **Illustro · Insegno · Creo oggetti** (`contenuti/home.json`, nell'editor alla voce Home): ognuno apre sotto la fila una scheda breve con le informazioni pratiche, foto e pulsanti. Il bottone dipinto è ritagliato da `IMMAGINI e TESTI/BOTTONE.png` (`bottone-servizi.webp`); il nome può diventare la scritta a mano di Caterina (campo "Nome scritto a mano"). Collaborazioni resta solo nel menu;
   - la fascia **Lavori in corso**;
   - i cinque disegni delle sezioni del Diario.
 - **Chi è Baruch**: testo e foto di Caterina.
@@ -48,6 +48,7 @@ baruch/
 │   ├── articoli/                  una pagina del Diario per file, composta a blocchi
 │   ├── opere/                     un progetto su commissione per file (Mondi illustrati)
 │   ├── adesso.json                gli annunci "Lavori in corso"
+│   ├── home.json                  frase e tre bottoni della home
 │   ├── collaborazioni.json        pagina Collaborazioni e pagine delle collezioni
 │   └── media/                     le foto caricate, a piena qualità
 │

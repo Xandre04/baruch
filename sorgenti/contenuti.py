@@ -187,6 +187,17 @@ def collaborazioni():
     return dati
 
 
+def home():
+    """La frase e i tre bottoni della home (Illustro, Insegno, Creo oggetti); i bottoni senza titolo si saltano."""
+    file = CONTENUTI / "home.json"
+    dati = json.loads(file.read_text(encoding="utf-8")) if file.exists() else {}
+    dati["bottoni"] = [b for b in dati.get("bottoni") or [] if b.get("titolo")]
+    for b in dati["bottoni"]:
+        b["foto"] = [f for f in b.get("foto") or [] if f.get("immagine")]
+        b["pulsanti"] = [p for p in b.get("pulsanti") or [] if p.get("testo")]
+    return dati
+
+
 def annunci():
     """Gli annunci della fascia "Adesso" in home, nell'ordine scelto nell'editor."""
     file = CONTENUTI / "adesso.json"

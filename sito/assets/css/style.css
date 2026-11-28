@@ -754,14 +754,62 @@ video.lavoro__foto { width: 100%; background: #000; }
 .blk-fila figure { margin: 0; }
 .blk-fila figcaption, .blk-fototesto figcaption { margin-top: 8px; text-align: center; font-family: var(--hand); font-size: 17px; line-height: 1.35; color: var(--ink-soft); }
 
-/* Home: due righe sotto "illustrare mondi" per chi cerca un'illustratrice per prodotti e aziende */
-.presentazione {
-  max-width: 760px; margin: 0 auto; padding: clamp(40px, 5vw, 64px) var(--gutter) 0;
-  display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center;
+/* Home: la frase sotto "illustrare mondi" e i tre bottoni (Illustro, Insegno, Creo oggetti).
+   Ogni bottone apre sotto di sé una scheda breve; senza JavaScript le schede sono tutte aperte. */
+.servizi { max-width: 1100px; margin: 0 auto; padding: clamp(40px, 5vw, 64px) var(--gutter) 0; text-align: center; }
+.servizi__frase {
+  margin: 0 auto; font-family: var(--hand); font-size: clamp(17px, 4.4vw, 31px); line-height: 1.35;
+  letter-spacing: .04em; text-transform: uppercase; color: var(--ink);
 }
-.presentazione p { margin: 0; font-family: var(--hand); font-size: clamp(22px, 2.2vw, 30px); line-height: 1.35; color: var(--ink); }
-.presentazione .entry__more { font-size: 17px; color: var(--terracotta); }
-.presentazione + .lavori { margin-top: clamp(24px, 3vw, 40px); }
+.servizi__bottoni {
+  list-style: none; margin: clamp(28px, 4vw, 52px) auto 0; padding: 0; max-width: 900px;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px;
+}
+.servizi__bottone {
+  display: inline-flex; flex-direction: column; align-items: center; gap: 8px;
+  padding: 6px 4px; border: 0; background: none; cursor: pointer; color: var(--terracotta);
+}
+.servizi__tondo { width: clamp(62px, 8vw, 96px); height: auto; transition: transform .45s var(--ease); }
+.servizi__bottone:hover .servizi__tondo { transform: rotate(-14deg) scale(1.06); }
+.servizi__bottone[aria-expanded="true"] .servizi__tondo { transform: rotate(90deg) scale(1.08); }
+.servizi__nome {
+  font-family: var(--hand); font-size: clamp(17px, 1.9vw, 24px); line-height: 1.2;
+  letter-spacing: .2em; text-transform: uppercase; color: var(--terracotta);
+  border-bottom: 2px solid transparent; transition: border-color .25s;
+}
+.servizi__bottone[aria-expanded="true"] .servizi__nome { border-color: currentColor; }
+/* quando arrivano le scritte a mano di Caterina: un'immagine al posto del testo */
+img.servizi__nome--disegno { height: clamp(24px, 2.6vw, 36px); width: auto; border: 0; }
+img.servizio__nome--disegno { height: clamp(34px, 4vw, 52px); width: auto; }
+
+.servizi__schede { max-width: 780px; margin: clamp(18px, 2.5vw, 28px) auto 0; text-align: left; }
+.js .servizio:not(.aperto) { display: none; }
+.servizio {
+  position: relative; margin-bottom: 18px; padding: clamp(24px, 4vw, 44px) clamp(20px, 4vw, 52px);
+  background: #f9f5ee; border-radius: 26px 18px 30px 20px;
+}
+.servizio__titolo { margin: 0 48px 6px 0; font-family: var(--hand); font-weight: 400; font-size: clamp(28px, 3vw, 38px); letter-spacing: .12em; text-transform: uppercase; color: var(--ink); }
+.servizio__frase { margin: 0 0 22px; font-family: var(--hand); font-size: clamp(19px, 1.8vw, 23px); line-height: 1.4; color: var(--terracotta); }
+.servizio h3 { margin: 22px 0 6px; font-family: var(--hand); font-weight: 400; font-size: 22px; color: var(--ink); }
+.servizio p { margin: 0 0 .8em; }
+.servizio ul { margin: 0 0 .8em; padding-left: 1.2em; }
+.servizio li { margin-bottom: .35em; }
+.servizio li::marker { color: var(--terracotta); }
+.servizio__foto { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin: 22px 0 6px; }
+.servizio__foto img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 6px; }
+.servizio__pulsanti { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 18px 0 0; }
+.servizio__pulsanti .cta { margin-top: 0; padding: 14px 30px; font-size: 20px; }
+.servizio__chiudi { position: absolute; top: 14px; right: 14px; width: 44px; height: 44px; font-size: 22px; }
+html:not(.js) .servizio__chiudi { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .servizio.aperto { animation: rise .5s var(--ease) both; }
+}
+@media (max-width: 520px) {
+  .servizi__nome { letter-spacing: .1em; }
+  .servizi__frase { letter-spacing: .01em; }
+  .servizio__pulsanti .cta { white-space: normal; }
+}
+.servizi + .lavori { margin-top: clamp(24px, 3vw, 40px); }
 
 /* Collaborazioni: presentazione per le aziende e collezioni */
 .collab-intro { max-width: 720px; margin: 0 auto clamp(48px, 7vw, 96px); }

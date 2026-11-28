@@ -144,6 +144,21 @@ A sinistra scegli **Collaborazioni** e apri **Pagina Collaborazioni**. I campi s
 
 ---
 
+## La home: la frase e i tre bottoni
+
+A sinistra scegli **Home** e apri **Frase e bottoni della home**.
+
+- **Frase sotto "illustrare mondi"**: si legge in maiuscolo. Vai a capo dove vuoi che vada a capo nella pagina.
+- **Bottoni**: Illustro, Insegno e Creo oggetti. Cliccando un bottone, sotto si apre una scheda breve; cliccandolo di nuovo si richiude. Per ogni bottone:
+  - **Nome del bottone**: si legge sotto il bottone e in cima alla scheda.
+  - **Nome scritto a mano**: se carichi la scritta disegnata da te (PNG con lo sfondo trasparente), compare al posto del nome scritto dal computer, come nella barra del menu.
+  - **Frase in apertura**: la frase in terracotta all'inizio della scheda.
+  - **Informazioni**: il testo della scheda. Con il pulsante dei titoletti (H2) fai le parti, per esempio *Cosa posso fare per te* o *Come lavoriamo*; con l'elenco puntato le voci.
+  - **Foto**: compaiono in fila sotto le informazioni e si ingrandiscono con un clic. Scrivi anche cosa si vede.
+  - **Pulsanti in fondo alla scheda**: per esempio *Scrivimi* (porta a Contatti) o *Guarda i lavori* (porta a una sezione del Diario). In **Porta a** scegli la pagina; per un indirizzo esterno, come un modulo di iscrizione, scegli *Un altro indirizzo* e scrivilo sotto.
+
+Trascina i bottoni per cambiarne l'ordine. Poi premi **Salva**.
+
 ## Lavori in corso: laboratori e lavori sul tavolo
 
 Per un laboratorio in arrivo, un evento o quello che stai disegnando in questo momento:
