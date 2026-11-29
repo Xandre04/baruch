@@ -34,6 +34,7 @@ Il sito di **Caterina Santambrogio**, illustratrice (Pordenone). Lo segue **Vale
   - Nelle schede e nei passi il **grassetto** diventa evidenziato in giallo (`<mark>`).
 - **Contatti**: modulo inviato da `sito/contatti/invia.php` con la funzione `mail()` di PHP, quindi funziona solo su Keliweb.
 - **Lavori in corso**: annunci in home; quelli con dettagli, altre foto o video hanno una pagina propria in `sito/lavori-in-corso/`.
+- **Pagina non trovata** (`sito/404.html`, con `ErrorDocument` in `.htaccess`), **`sitemap.xml`** e **`robots.txt`**: generati da `build.py` a ogni build. La 404 usa percorsi dalla radice, quindi ha lo stile solo su illustraremondi.it.
 - **Shop** e **Privacy e cookie**: pagine esistenti ma fuori dal menu. Shop dice "in preparazione". La privacy è una bozza da far verificare a chi segue Caterina per la parte legale.
 
 Menu: Home · Chi è Baruch · Diario · Collaborazioni · Contatti.
@@ -143,6 +144,7 @@ Dopo un push conviene fare `git pull`, perché il workflow aggiunge il suo commi
 - **Barra del menu:**
   - `nav-barra.webp` è ricomposta dall'originale `IMMAGINI e TESTI/1- HOME/8 - SFONDO NOMI BARRA.png` (2721×231), con la macchia Shop tolta;
   - le posizioni delle voci, in percentuale, sono in `style.css` (`.strip .n-…`).
+  - le immagini delle voci sono `nav-<voce>.webp`, tranne "Chi è Baruch": `nav-chi-e.webp` (vedi `NAV_IMG` in `build.py`), rifatta con l'accento grave giusto come `titolo-chi-e.webp`.
 - **Vecchi indirizzi:** `.htaccess` reindirizza 20 indirizzi del vecchio illustraremondi.it alle pagine nuove.
 
 ### Stile
