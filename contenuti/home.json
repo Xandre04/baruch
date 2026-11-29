@@ -3,35 +3,59 @@
   "bottoni": [
     {
       "titolo": "Illustro",
-      "scritta": "",
+      "scritta": "/contenuti/media/scritta-illustro.webp",
       "frase": "Disegno storie, personaggi e piccoli mondi per chi ha qualcosa da raccontare.",
       "testo": "## Cosa posso fare per te\n\n- Libri e storie illustrate\n- Locandine, calendari e segnalibri per eventi, teatri e associazioni\n- Personaggi e pattern per cartoleria, tessuti e prodotti per bambini\n- Un disegno da regalare: un ritratto, una scena, la casa, un animale, un ricordo, disegnato apposta per qualcuno\n\n## Come lavoriamo\n\nMi racconti l’idea, ti porto qualche bozzetto, scegliamo insieme la strada e ti consegno i file pronti per la stampa.\n\nPer un disegno da regalare: mi racconti la persona o il momento, io lo disegno e te lo consegno pronto da incorniciare.\n\nUso acquerello, acrilico, pastelli e digitale.",
       "foto": [],
       "pulsanti": [
-        {"testo": "Scrivimi", "porta_a": "contatti", "indirizzo": ""},
-        {"testo": "Guarda tutti i lavori", "porta_a": "mondi-illustrati", "indirizzo": ""}
+        {
+          "testo": "Scrivimi",
+          "porta_a": "contatti",
+          "indirizzo": ""
+        },
+        {
+          "testo": "Guarda tutti i lavori",
+          "porta_a": "mondi-illustrati",
+          "indirizzo": ""
+        }
       ]
     },
     {
       "titolo": "Insegno",
-      "scritta": "",
+      "scritta": "/contenuti/media/scritta-insegno.webp",
       "frase": "Disegnare è un modo di guardare. Lo insegno con calma e con le mani sporche di colore.",
       "testo": "## Per i bambini\n\nLaboratori per scuole, biblioteche, feste ed eventi.\n\n## Per gli adulti\n\nCorsi di disegno, anche per chi non ha mai preso in mano una matita.\n\n## Sei una scuola, una biblioteca o organizzi un evento?\n\nScrivimi e prepariamo insieme il laboratorio.",
       "foto": [],
       "pulsanti": [
-        {"testo": "Scrivimi", "porta_a": "contatti", "indirizzo": ""},
-        {"testo": "I laboratori nel diario", "porta_a": "costruire-con-baruch", "indirizzo": ""}
+        {
+          "testo": "Scrivimi",
+          "porta_a": "contatti",
+          "indirizzo": ""
+        },
+        {
+          "testo": "I laboratori nel diario",
+          "porta_a": "costruire-con-baruch",
+          "indirizzo": ""
+        }
       ]
     },
     {
       "titolo": "Creo oggetti",
-      "scritta": "",
+      "scritta": "/contenuti/media/scritta-creo.webp",
       "frase": "Mobili, ceramiche e oggetti dipinti a mano: pezzi unici che portano un po’ del mio sguardo nelle case.",
       "testo": "## Cosa posso fare per te\n\n- Mobili decorati: armadi, comodini, sedie, nuovi o ritrovati\n- Ceramiche: tazze, ciotole, piccoli oggetti\n- Su misura: raccontami la stanza o la persona a cui è destinato\n\n## Come si ordina\n\nMi scrivi, pensiamo insieme il soggetto e io lo dipingo. Ogni pezzo è unico.",
       "foto": [],
       "pulsanti": [
-        {"testo": "Scrivimi", "porta_a": "contatti", "indirizzo": ""},
-        {"testo": "Guarda i lavori", "porta_a": "le-cose-magiche-di-baruch", "indirizzo": ""}
+        {
+          "testo": "Scrivimi",
+          "porta_a": "contatti",
+          "indirizzo": ""
+        },
+        {
+          "testo": "Guarda i lavori",
+          "porta_a": "le-cose-magiche-di-baruch",
+          "indirizzo": ""
+        }
       ]
     }
   ]
