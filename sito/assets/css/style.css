@@ -249,7 +249,16 @@ button { font: inherit; color: inherit; }
   background: url(../img/ui/pennellata-pesca.webp) center / 100% 100% no-repeat; color: var(--ink) !important;
   font-size: clamp(30px, 3vw, 42px) !important;
 }
-.pagina-chi .cate__photo img { border: 10px solid #fff; border-bottom-width: 34px; box-shadow: 0 18px 34px -20px rgba(52, 67, 47, .55); transform: rotate(-3deg); }
+.pagina-chi .cate__photo { padding: 10px 10px 34px; background: #fff; box-shadow: 0 18px 34px -20px rgba(52, 67, 47, .55); transform: rotate(-3deg); }
+/* il piccolo Baruch è staccato dalla foto: spunta da dietro lo chignon di Caterina.
+   .cate__baruch è il riquadro dove stava nella foto; il clip-path segue il bordo dei capelli, così Baruch sale da dietro */
+.cate__ritratto { position: relative; display: block; }
+.cate__ritratto > img { display: block; width: 100%; height: auto; }
+.cate__baruch {
+  position: absolute; left: 36.17%; top: 5.83%; width: 24.33%; height: 21.25%;
+  clip-path: polygon(-20% -60%, 120% -60%, 100.0% 99.6%, 97.6% 99.6%, 94.2% 98.8%, 90.8% 96.9%, 89.0% 94.5%, 87.3% 87.1%, 85.6% 82.7%, 83.9% 81.2%, 82.2% 73.7%, 78.8% 69.0%, 75.3% 66.7%, 71.9% 68.2%, 68.5% 71.4%, 65.1% 74.9%, 61.6% 76.5%, 58.2% 77.6%, 54.8% 78.4%, 51.4% 80.4%, 47.9% 82.7%, 44.5% 85.1%, 41.1% 89.0%, 36.0% 90.2%, 30.8% 88.2%, 27.4% 85.1%, 22.3% 84.7%, 20.5% 82.0%, 15.4% 82.0%, 12.0% 83.5%, 8.6% 85.9%, 5.1% 89.4%, 3.4% 91.8%, 0.0% 100%);
+}
+.cate__baruch img { display: block; width: 100%; height: 100%; transform-origin: 50% 100%; }
 .pagina-chi .cate__work img { border: 10px solid #fff; border-bottom-width: 34px; transform: rotate(2deg); }
 .pagina-chi .cate--lavoro { margin-top: clamp(64px, 9vw, 120px); }
 .cate__pulsanti { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 20px !important; }
@@ -1045,6 +1054,19 @@ html:not(.js) .servizio__chiudi { display: none; }
   .js :is(.scrivimi, .tile--come-fiori-selvatici, .to-top):not(.in-vista) :is(img, .scrivimi__pianta) { animation-play-state: paused; }
   .lavori__intestazione.is-in .lavori__disegno { transform-origin: 50% 100%; animation: dondola 1.4s .5s var(--ease) both; }
 }
+/* Chi è Baruch: Baruch spunta sulla testa di Caterina, poi ogni tanto saluta; al passaggio del mouse salta.
+   Il cavallino di sassi in alto dondola piano. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .cate__photo:not(.is-in) .cate__baruch img { translate: 0 105%; }
+  .js .cate__photo.is-in .cate__baruch img { animation: spunta 1.3s cubic-bezier(.34, 1.56, .64, 1) .8s both, saluta 6s ease-in-out 2.5s infinite; }
+  .cate__baruch img { transition: transform .5s var(--ease); }
+  .cate__photo:hover .cate__baruch img { transform: translateY(-14%); transition: transform .35s cubic-bezier(.34, 1.56, .64, 1); }
+  .pagina-chi .about__art img { transform-origin: 45% 95%; animation: dondola-piano 5s ease-in-out infinite; }
+  .js .pagina-chi :is(.about__art, .cate__photo):not(.in-vista) img { animation-play-state: paused; }
+}
+@keyframes spunta { 0% { translate: 0 105%; } 60% { translate: 0 -6%; } 100% { translate: 0 0; } }
+@keyframes saluta { 0%, 78%, 100% { rotate: 0deg; } 82% { rotate: -7deg; } 86% { rotate: 6deg; } 90% { rotate: -4deg; } 94% { rotate: 2deg; } }
+@keyframes dondola-piano { 0%, 100% { rotate: -1.6deg; } 50% { rotate: 1.6deg; } }
 @keyframes ondeggia { 0%, 100% { rotate: -1.4deg; } 50% { rotate: 1.4deg; } }
 @keyframes galleggia { 0%, 100% { translate: 0 0; } 50% { translate: 0 -5px; } }
 @keyframes dondola { 0% { rotate: 0deg; } 25% { rotate: -7deg; } 50% { rotate: 5deg; } 75% { rotate: -2deg; } 100% { rotate: 0deg; } }
