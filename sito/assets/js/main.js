@@ -62,7 +62,7 @@ if ("IntersectionObserver" in window) {
 }
 
 /* ---------- I disegni che si muovono piano (style.css, "Movimento") si fermano quando escono dallo schermo ---------- */
-const vivi = document.querySelectorAll(".scrivimi, .tile--come-fiori-selvatici, .to-top");
+const vivi = document.querySelectorAll(".scrivimi, .tile--come-fiori-selvatici, .to-top, .pagina-chi .about__art, .pagina-chi .cate__photo");
 if ("IntersectionObserver" in window) {
   const vista = new IntersectionObserver((entries) =>
     entries.forEach((en) => en.target.classList.toggle("in-vista", en.isIntersecting))

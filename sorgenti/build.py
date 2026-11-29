@@ -198,7 +198,7 @@ page(
     CHI, "chi",
     "Chi è Baruch · Baruch illustrare mondi",
     "Baruch è un invito a guardare il mondo con occhi nuovi: il progetto artistico di Caterina Santambrogio, illustratrice.",
-    f"""    <div class="page">
+    f"""    <div class="page page--chi">
       <section class="about">
         <figure class="about__art reveal">
           <img src="assets/img/chi/baruch-cavallo.webp" alt="Baruch, con i capelli ricci e una matita in mano, cavalca un animale fatto di sassi" width="900" height="840">
@@ -206,29 +206,44 @@ page(
         <div class="about__text reveal" style="--d:.1s">
           <h1 class="page-title"><img src="assets/img/ui/titolo-chi-e.webp" alt="Chi è Baruch" width="453" height="182"></h1>
           <h2 class="about__sub">Progetto artistico Baruch</h2>
-          <p>Baruch è un invito a guardare il mondo con occhi nuovi. Nasce da un desiderio di cura e di pace, come un piccolo custode che accompagna tra il visibile e l’immaginario.</p>
+          <p class="about__lead">Baruch è un invito a guardare il mondo con occhi nuovi.</p>
+          <p>Nasce da un desiderio di cura e di pace, come un piccolo custode che accompagna tra il visibile e l’immaginario.</p>
           <p>È un progetto aperto, un contenitore di scoperte dove il disegno incontra la materia, la natura si fa trama e le mani danno forma a storie che ancora non esistono.</p>
-          <p>Baruch è il mio modo di benedire la curiosità e di trasformare ogni processo creativo in un sentiero da percorrere. Ma è anche il desiderio di collaborazioni costruttive, per mescolare esperienze e competenze differenti.</p>
         </div>
       </section>
 
+      <blockquote class="about__quote reveal">
+        <p>Baruch è il mio modo di benedire la curiosità e di trasformare ogni processo creativo in un sentiero da percorrere.</p>
+        <p class="about__quote-coda">Ma è anche il desiderio di collaborazioni costruttive, per mescolare esperienze e competenze differenti.</p>
+      </blockquote>
+    </div>
+
+    <div class="chi-foglio">
       <section class="cate" aria-labelledby="cate-title">
         <div class="cate__photos">
-          <figure class="cate__photo reveal">{foto(CATERINA_RITRATTO, "Ritratto in bianco e nero di Caterina Santambrogio con un piccolo Baruch disegnato sulla testa")}</figure>
+          <figure class="cate__photo reveal">
+            <span class="cate__ritratto">
+              <img src="assets/img/chi/caterina-ritratto-senza-baruch.webp" alt="Ritratto in bianco e nero di Caterina Santambrogio con un piccolo Baruch disegnato sulla testa" width="900" height="900" loading="lazy">
+              <span class="cate__baruch" aria-hidden="true"><img src="assets/img/chi/baruch-sulla-testa.webp" alt="" width="219" height="259" loading="lazy"></span>
+            </span>
+          </figure>
           <figure class="cate__child reveal" style="--d:.15s">{foto(CATERINA_BAMBINA, "Caterina da bambina, con un piccolo Baruch disegnato tra i capelli")}</figure>
         </div>
         <div class="cate__text reveal" style="--d:.1s">
-          <h2 id="cate-title">Caterina Santambrogio</h2>
+          <h2 id="cate-title" class="cate__nome">Caterina Santambrogio</h2>
           <p class="cate__motto">Dietro gli occhi di Baruch ci sono i miei.</p>
           <p>Mi chiamo Caterina e sono un’illustratrice che non ha mai smesso di esplorare la materia.</p>
           <p>Il mio percorso inizia dalla passione per il disegno, che mi ha guidata attraverso gli studi artistici alla scoperta di una verità essenziale: un’immagine non è mai solo colore su carta, ma la narrazione profonda di un pensiero o di un’esperienza. È un modo per abitare la vita.</p>
         </div>
       </section>
+    </div>
 
+    <div class="page">
       <section class="cate cate--lavoro">
         <div class="cate__text reveal">
           <p>La mia ricerca si muove tra il rigore del disegno dettagliato e la freschezza dell’improvvisazione; spazia dall’immagine naturalistica a quella fiabesca, dalla bidimensionalità della carta alla forma tattile dell’argilla.</p>
           <p>Quando non disegno, conduco laboratori dove invito gli altri a cercare la propria scintilla creativa, perché credo che questo contribuisca a farci sentire persone accese.</p>
+          <p class="cate__pulsanti"><a class="cta" href="{url_sezione(MONDI_SLUG)}">Guarda i miei lavori</a> <a class="cta cta--verde" href="{url_sezione('costruire-con-baruch')}">I laboratori</a></p>
         </div>
         <figure class="cate__work reveal" style="--d:.12s">{foto(CATERINA_LAVORO, "Caterina al tavolo di lavoro, china su un disegno tra libri e colori")}</figure>
       </section>
