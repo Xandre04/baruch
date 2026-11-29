@@ -224,7 +224,7 @@ page(
           <figure class="cate__photo reveal">
             <span class="cate__ritratto">
               <img src="assets/img/chi/caterina-ritratto-senza-baruch.webp" alt="Ritratto in bianco e nero di Caterina Santambrogio con un piccolo Baruch disegnato sulla testa" width="900" height="900" loading="lazy">
-              <span class="cate__baruch" aria-hidden="true"><img src="assets/img/chi/baruch-sulla-testa.webp" alt="" width="219" height="191" loading="lazy"></span>
+              <span class="cate__baruch" aria-hidden="true"><img src="assets/img/chi/baruch-sulla-testa.webp" alt="" width="219" height="259" loading="lazy"></span>
             </span>
           </figure>
           <figure class="cate__child reveal" style="--d:.15s">{foto(CATERINA_BAMBINA, "Caterina da bambina, con un piccolo Baruch disegnato tra i capelli")}</figure>

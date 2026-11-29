@@ -255,8 +255,8 @@ button { font: inherit; color: inherit; }
 .cate__ritratto { position: relative; display: block; }
 .cate__ritratto > img { display: block; width: 100%; height: auto; }
 .cate__baruch {
-  position: absolute; left: 36.17%; top: 5.83%; width: 24.33%; height: 21.25%;
-  clip-path: polygon(-20% -60%, 120% -60%, 100.0% 99.6%, 97.6% 99.6%, 94.2% 98.8%, 90.8% 96.9%, 89.0% 94.5%, 87.3% 87.1%, 85.6% 82.7%, 83.9% 81.2%, 82.2% 73.7%, 78.8% 69.0%, 75.3% 66.7%, 71.9% 68.2%, 68.5% 71.4%, 65.1% 74.9%, 61.6% 76.5%, 58.2% 77.6%, 54.8% 78.4%, 51.4% 80.4%, 47.9% 82.7%, 44.5% 85.1%, 41.1% 89.0%, 36.0% 90.2%, 30.8% 88.2%, 27.4% 85.1%, 22.3% 84.7%, 20.5% 82.0%, 15.4% 82.0%, 12.0% 83.5%, 8.6% 85.9%, 5.1% 89.4%, 3.4% 91.8%, 0.0% 100%);
+  position: absolute; left: 36.17%; top: 5.83%; width: 24.33%; height: 28.75%;
+  clip-path: polygon(-20% -60%, 120% -60%, 120% 73.6%, 100.0% 73.6%, 97.6% 73.6%, 94.2% 73.0%, 90.8% 71.6%, 87.3% 64.3%, 83.9% 60.0%, 80.5% 52.8%, 77.1% 49.6%, 73.6% 49.6%, 70.2% 51.6%, 66.8% 52.8%, 63.4% 55.7%, 59.9% 57.4%, 56.5% 58.0%, 53.1% 58.6%, 49.7% 60.3%, 46.2% 62.3%, 42.8% 64.1%, 39.4% 65.8%, 36.0% 66.7%, 32.5% 65.8%, 29.1% 64.6%, 25.7% 62.9%, 22.3% 62.6%, 18.8% 60.6%, 15.4% 60.6%, 12.0% 61.7%, 8.6% 63.5%, 5.1% 66.1%, 1.7% 78.3%, -20% 78.3%);
 }
 .cate__baruch img { display: block; width: 100%; height: 100%; transform-origin: 50% 100%; }
 .pagina-chi .cate__work img { border: 10px solid #fff; border-bottom-width: 34px; transform: rotate(2deg); }
@@ -1060,7 +1060,7 @@ html:not(.js) .servizio__chiudi { display: none; }
   .js .cate__photo:not(.is-in) .cate__baruch img { translate: 0 105%; }
   .js .cate__photo.is-in .cate__baruch img { animation: spunta 1.3s cubic-bezier(.34, 1.56, .64, 1) .8s both, saluta 6s ease-in-out 2.5s infinite; }
   .cate__baruch img { transition: transform .5s var(--ease); }
-  .cate__photo:hover .cate__baruch img { transform: translateY(-14%); transition: transform .35s cubic-bezier(.34, 1.56, .64, 1); }
+  .cate__photo:hover .cate__baruch img { transform: translateY(-10%); transition: transform .35s cubic-bezier(.34, 1.56, .64, 1); }
   .pagina-chi .about__art img { transform-origin: 45% 95%; animation: dondola-piano 5s ease-in-out infinite; }
   .js .pagina-chi :is(.about__art, .cate__photo):not(.in-vista) img { animation-play-state: paused; }
 }
