@@ -222,6 +222,44 @@ button { font: inherit; color: inherit; }
   .about__art { width: min(80%, 360px); }
 }
 
+/* Chi è Baruch, versione curata: testo più grande, frase d'apertura scritta a mano, citazione su pennellata,
+   Caterina su un foglio a quadretti, foto come polaroid */
+.page--chi .about__text p, .pagina-chi .cate__text p { font-size: clamp(17px, 1.35vw, 19px); line-height: 1.6; }
+.about__lead { font-family: var(--hand); font-size: clamp(22px, 2vw, 27px) !important; line-height: 1.35 !important; color: var(--terracotta) !important; }
+.about__quote {
+  position: relative; max-width: 860px; margin: clamp(48px, 7vw, 96px) auto 0; padding: clamp(28px, 4vw, 48px) clamp(28px, 6vw, 80px);
+  text-align: center; background: url(../img/ui/pennellata-crema.webp) center / 100% 100% no-repeat;
+}
+.about__quote p { margin: 0; font-family: var(--hand); font-size: clamp(22px, 2.3vw, 31px); line-height: 1.4; color: var(--ink); }
+.about__quote .about__quote-coda { margin-top: 16px; font-family: var(--text); font-size: clamp(17px, 1.45vw, 20px); color: var(--ink-soft); }
+.about__quote::before {
+  content: "“"; position: absolute; left: clamp(4px, 2vw, 24px); top: -.2em;
+  font-family: var(--hand); font-size: clamp(70px, 8vw, 120px); line-height: 1; color: var(--terracotta); opacity: .55;
+}
+.chi-foglio {
+  margin-top: clamp(56px, 8vw, 110px); padding: clamp(48px, 7vw, 100px) var(--gutter) clamp(64px, 9vw, 130px);
+  background: url(../img/ui/quadretti-ripetibili.webp) center top / max(100%, 1100px) auto repeat-y;
+}
+.chi-foglio .cate { max-width: var(--max); margin: 0 auto; }
+.chi-foglio .cate__text { padding: clamp(22px, 3vw, 40px) clamp(22px, 3.4vw, 48px); background: rgba(254, 253, 251, .93); border-radius: 24px 16px 28px 18px; box-shadow: 0 16px 36px -28px rgba(52, 67, 47, .45); }
+.pagina-chi .cate__text p { color: var(--ink); }
+.pagina-chi .cate__motto { color: var(--terracotta) !important; font-size: clamp(23px, 2vw, 28px) !important; }
+.cate__nome {
+  display: inline-block; padding: 10px 34px 14px 22px; margin-left: -22px !important;
+  background: url(../img/ui/pennellata-pesca.webp) center / 100% 100% no-repeat; color: var(--ink) !important;
+  font-size: clamp(30px, 3vw, 42px) !important;
+}
+.pagina-chi .cate__photo img { border: 10px solid #fff; border-bottom-width: 34px; box-shadow: 0 18px 34px -20px rgba(52, 67, 47, .55); transform: rotate(-3deg); }
+.pagina-chi .cate__work img { border: 10px solid #fff; border-bottom-width: 34px; transform: rotate(2deg); }
+.pagina-chi .cate--lavoro { margin-top: clamp(64px, 9vw, 120px); }
+.cate__pulsanti { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 20px !important; }
+.cta--verde { background-image: url(../img/ui/pennellata-verde.webp); }
+@media (max-width: 760px) {
+  .about__quote { margin-inline: -8px; }
+  .cate__nome { margin-left: -12px !important; }
+  .cate__pulsanti .cta { white-space: normal; }
+}
+
 /* I disegni delle sezioni del diario (home): etichetta su pennellata crema */
 .diary-item {
   position: relative; display: block; padding: 0; margin: 0; border: 0; background: none;
