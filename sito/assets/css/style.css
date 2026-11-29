@@ -248,6 +248,11 @@ button { font: inherit; color: inherit; }
 .tile__art { display: flex; align-items: flex-end; justify-content: center; width: 100%; height: clamp(150px, 17vw, 240px); }
 .tile__art img { width: auto; max-width: 100%; max-height: 100%; object-fit: contain; }
 .tile--come-fiori-selvatici { grid-column: 3; grid-row: 1 / span 2; }
+/* casetta di Mondi illustrati: la casa sta nel primo 40% del disegno, il resto è l'ombra.
+   Si sposta il disegno di lato così la casa (non l'immagine intera) è centrata sopra la scritta; l'ombra esce a destra */
+.tile--mondi-illustrati .tile__art img { translate: 30% 0; }
+/* sul telefono le colonne sono strette: spostata meno, l'ombra non tocca i fiori accanto */
+@media (max-width: 760px) { .tile--mondi-illustrati .tile__art img { translate: 12% 0; } }
 .tile--come-fiori-selvatici .tile__art { flex: 1 1 0; height: auto; min-height: 0; }
 .tile--come-fiori-selvatici .tile__art img { height: 100%; }
 @media (max-width: 760px) {
