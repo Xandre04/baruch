@@ -22,7 +22,9 @@ for f in pagine:
     for r in refs:
         if ESTERNO.match(r):
             continue
-        target = (f.parent / unquote(r.split("#")[0].split("?")[0])).resolve()
+        percorso = unquote(r.split("#")[0].split("?")[0])
+        # "/assets/..." parte dalla radice del sito (lo usa 404.html)
+        target = (SITO / percorso.lstrip("/") if percorso.startswith("/") else f.parent / percorso).resolve()
         if not target.exists():
             rotti += 1
             print(f"{f.relative_to(SITO)} -> {r}")

@@ -55,6 +55,9 @@ NAV = [
     (CONTATTI, "contatti", "Contatti"),
 ]
 
+# immagine di ogni voce del menu; "chi" ha un nome nuovo da quando l'accento è diventato È (i browser tengono le immagini vecchie)
+NAV_IMG = {"chi": "nav-chi-e"}
+
 # icone disegnate a pastello; larghezza in proporzione al disegno originale
 SOCIAL_LINK = [
     ("instagram", "Instagram", "https://www.instagram.com/baruch.it/", 186, 148),
@@ -73,11 +76,11 @@ def cur(key, page):
 
 def header(page):
     strip = "\n".join(
-        f'        <li class="n-{k}"><a href="{h}"{cur(k, page)}><img src="assets/img/ui/nav-{k}.webp" alt="{t}"></a></li>'
+        f'        <li class="n-{k}"><a href="{h}"{cur(k, page)}><img src="assets/img/ui/{NAV_IMG.get(k, 'nav-' + k)}.webp" alt="{t}"></a></li>'
         for h, k, t in NAV
     )
     mobile = "\n".join(
-        f'        <li><a href="{h}"{cur(k, page)}><img src="assets/img/ui/nav-{k}.webp" alt="{t}"></a></li>'
+        f'        <li><a href="{h}"{cur(k, page)}><img src="assets/img/ui/{NAV_IMG.get(k, 'nav-' + k)}.webp" alt="{t}"></a></li>'
         for h, k, t in NAV
     )
     return f"""<a class="skip" href="#contenuto">Vai al contenuto</a>
@@ -201,7 +204,7 @@ page(
           <img src="assets/img/chi/baruch-cavallo.webp" alt="Baruch, con i capelli ricci e una matita in mano, cavalca un animale fatto di sassi" width="900" height="840">
         </figure>
         <div class="about__text reveal" style="--d:.1s">
-          <h1 class="page-title"><img src="assets/img/ui/titolo-chi.webp" alt="Chi è Baruch" width="453" height="182"></h1>
+          <h1 class="page-title"><img src="assets/img/ui/titolo-chi-e.webp" alt="Chi è Baruch" width="453" height="182"></h1>
           <h2 class="about__sub">Progetto artistico Baruch</h2>
           <p>Baruch è un invito a guardare il mondo con occhi nuovi. Nasce da un desiderio di cura e di pace, come un piccolo custode che accompagna tra il visibile e l’immaginario.</p>
           <p>È un progetto aperto, un contenitore di scoperte dove il disegno incontra la materia, la natura si fa trama e le mani danno forma a storie che ancora non esistono.</p>
@@ -407,6 +410,8 @@ def servizi():
     h = home()
     righe = [html.escape(r.strip()) for r in (h.get("frase") or "").splitlines() if r.strip()]
     frase = f'        <p class="servizi__frase reveal">{"<br>".join(righe)}</p>\n' if righe else ""
+    # chi arriva per la prima volta deve capire subito chi c'è dietro Baruch
+    frase += f'        <p class="servizi__chi reveal">Sono <a href="{CHI}">Caterina Santambrogio</a>, illustratrice a Pordenone.</p>\n'
     if not h["bottoni"]:
         return f'      <section class="servizi">\n{frase}      </section>\n' if frase else ""
     bottoni, schede = [], []
@@ -444,6 +449,7 @@ def servizi():
 {frase}        <ul class="servizi__bottoni">
 {nl.join(bottoni)}
         </ul>
+        <p class="servizi__invito reveal">Tocca un bottone per scoprire cosa faccio</p>
         <div class="servizi__schede">
 {nl.join(schede)}
         </div>
@@ -462,7 +468,8 @@ def griglia_sezioni():
     # "copertura": il foglio che, scorrendo, sale sopra l'immagine principale ferma
     return f"""
     <div class="copertura">
-{servizi()}{fascia_adesso()}      <nav class="home-sezioni" aria-label="Le sezioni del diario">
+{servizi()}{fascia_adesso()}      <h2 class="home-sezioni__titolo reveal"><a href="{DIARIO}">Il diario di Baruch</a></h2>
+      <nav class="home-sezioni" aria-label="Le sezioni del diario">
 {tiles}
       </nav>
     </div>
@@ -473,6 +480,7 @@ def griglia_sezioni():
 sezioni_con_pagine = [s for s in SEZIONI if any(a["sezione"] == s["slug"] for a in ART)]
 filtro = "\n".join(
     [f'        <a class="chip" href="{DIARIO}" data-sez="tutte" aria-current="true">Tutte</a>']
+    + [f'        <a class="chip" href="{url_sezione(MONDI_SLUG)}">{SEZ[MONDI_SLUG]["titolo"]}</a>']
     + [f'        <a class="chip" href="{url_sezione(s["slug"])}" data-sez="{s["slug"]}">{s["titolo"]}</a>' for s in sezioni_con_pagine]
 )
 page(
@@ -1141,8 +1149,42 @@ righe = "\n".join(f"RedirectMatch 301 ^/{old}/?$ /{new}" for old, new in REDIREC
 (SITO / ".htaccess").write_text(f"""# Generato da sorgenti/build.py: non modificare a mano.
 DirectoryIndex index.html
 Options -Indexes
+ErrorDocument 404 /404.html
 
 # Vecchi indirizzi di illustraremondi.it
 {righe}
 """, encoding="utf-8", newline="\n")
 print("reindirizzamenti in .htaccess:", len(REDIRECT))
+
+
+# ---------------- PAGINA NON TROVATA, SITEMAP, ROBOTS ----------------
+# 404.html si apre a qualsiasi indirizzo sbagliato, anche in sottocartelle: i percorsi partono dalla radice ("/assets/...").
+# Vale per illustraremondi.it; nell'anteprima su GitHub Pages (sotto /baruch/) la 404 resta senza stile.
+page(
+    "404.html", "404",
+    "Pagina non trovata · Baruch illustrare mondi",
+    "Questa pagina non esiste o è stata spostata.",
+    f"""    <div class="page page--404">
+      <h1 class="hand-title hand-title--big">Questa pagina non c’è</h1>
+      <p>Forse è stata spostata, o l’indirizzo ha un errore di battitura.</p>
+      <p><a class="cta" href="{HOME}">Torna alla home</a> <a class="cta" href="{DIARIO}">Sfoglia il diario</a></p>
+    </div>""",
+)
+f404 = SITO / "404.html"
+h404 = re.sub(r'((?:href|src|action)=")(?![a-z][a-z0-9+.-]*:|#|/)', r"\1/", f404.read_text(encoding="utf-8"))
+h404 = re.sub(r'((?:srcset|imagesrcset)="|, )(?=assets/)', r"\1/", h404)
+f404.write_text(h404, encoding="utf-8", newline="\n")
+
+DOMINIO = "https://illustraremondi.it/"
+pagine = sorted(
+    str(f.relative_to(SITO)).replace("\\", "/") for f in SITO.rglob("*.html")
+    if not str(f.relative_to(SITO)).startswith(("admin", "404", "shop"))
+)
+def indirizzo(rel):
+    return DOMINIO + ("" if rel == "index.html" else rel.removesuffix("index.html"))
+(SITO / "sitemap.xml").write_text(
+    '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    + "".join(f"  <url><loc>{indirizzo(r)}</loc></url>\n" for r in pagine)
+    + "</urlset>\n", encoding="utf-8", newline="\n")
+(SITO / "robots.txt").write_text(f"User-agent: *\nDisallow: /admin/\nSitemap: {DOMINIO}sitemap.xml\n", encoding="utf-8", newline="\n")
+print("sitemap.xml:", len(pagine), "pagine")

@@ -1,6 +1,7 @@
 # Generato da sorgenti/build.py: non modificare a mano.
 DirectoryIndex index.html
 Options -Indexes
+ErrorDocument 404 /404.html
 
 # Vecchi indirizzi di illustraremondi.it
 RedirectMatch 301 ^/mondi-illustrati/?$ /diario/mondi-illustrati/index.html

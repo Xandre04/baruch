@@ -1,16 +1,16 @@
 {
-  "titolo": "PROVA STAMPA SU GADGET REGALO",
+  "titolo": "Prova stampa su gadget regalo",
   "colore_titolo": "#0048b4",
   "sottotitolo": "Tazze personalizzate",
   "data": "2026-10-23",
   "sezione": "le-cose-magiche-di-baruch",
-  "estratto": "Sampa a numero limitatissimo di illustrazioni su tazze",
+  "estratto": "Stampa a numero limitatissimo di illustrazioni su tazze",
   "copertina": "/contenuti/media/tazze LA TENEREZZA ILLUMINA.webp",
   "copertina_alt": "Immagine fotografica di tazza con illustrazione fronte e retro",
   "blocchi": [
     {
       "tipo": "citazione",
-      "testo": "Idea, regalo, proposta, esperimento…la sorpresa di vedere le proprie illustrazioni su  oggetti di uso quotidiano.",
+      "testo": "Idea, regalo, proposta, esperimento… la sorpresa di vedere le proprie illustrazioni su oggetti di uso quotidiano.",
       "colore_testo": "",
       "colore": "crema",
       "dimensione": "normale"

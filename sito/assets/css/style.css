@@ -185,6 +185,7 @@ button { font: inherit; color: inherit; }
 .scrivimi:active .scrivimi__text { transform: translateY(1px); }
 
 /* ---------- Pagine interne ---------- */
+.page.page--404 { text-align: center; padding-block: clamp(48px, 8vw, 120px); }
 .page { max-width: var(--max); margin: 0 auto; padding: clamp(36px, 5vw, 72px) var(--gutter) 0; }
 .page-title { margin: 0 0 clamp(24px, 4vw, 48px); }
 .page-title img { width: clamp(180px, 22vw, 300px); transform: rotate(-2deg); }
@@ -247,6 +248,11 @@ button { font: inherit; color: inherit; }
 .tile__art { display: flex; align-items: flex-end; justify-content: center; width: 100%; height: clamp(150px, 17vw, 240px); }
 .tile__art img { width: auto; max-width: 100%; max-height: 100%; object-fit: contain; }
 .tile--come-fiori-selvatici { grid-column: 3; grid-row: 1 / span 2; }
+/* casetta di Mondi illustrati: la casa sta nel primo 40% del disegno, il resto è l'ombra.
+   Si sposta il disegno di lato così la casa (non l'immagine intera) è centrata sopra la scritta; l'ombra esce a destra */
+.tile--mondi-illustrati .tile__art img { translate: 30% 0; }
+/* sul telefono le colonne sono strette: spostata meno, l'ombra non tocca i fiori accanto */
+@media (max-width: 760px) { .tile--mondi-illustrati .tile__art img { translate: 12% 0; } }
 .tile--come-fiori-selvatici .tile__art { flex: 1 1 0; height: auto; min-height: 0; }
 .tile--come-fiori-selvatici .tile__art img { height: 100%; }
 @media (max-width: 760px) {
@@ -588,7 +594,7 @@ button { font: inherit; color: inherit; }
   /* "translate" e non "transform": così le foto inclinate (polaroid, copertine) restano inclinate dopo la comparsa */
   .js .reveal {
     opacity: 0; translate: 0 22px;
-    transition: opacity .9s var(--ease) var(--d, 0s), translate 1s var(--ease) var(--d, 0s),
+    transition: opacity .5s var(--ease) var(--d, 0s), translate .6s var(--ease) var(--d, 0s),
                 transform .5s var(--ease), box-shadow .5s var(--ease);
   }
   .js .reveal.is-in { opacity: 1; translate: none; }
@@ -623,7 +629,7 @@ button { font: inherit; color: inherit; }
   .pagina-home .hero-spazio { display: block; aspect-ratio: 2200 / 1080; }
   .pagina-home .copertura {
     position: relative; z-index: 1; background: var(--paper);
-    padding-bottom: clamp(48px, 8vw, 120px);
+    padding-bottom: clamp(24px, 4vw, 56px);
     box-shadow: 0 -18px 36px -18px rgba(52, 67, 47, .45);
   }
   .pagina-home .footer { position: relative; z-index: 1; background-color: var(--paper); margin-top: 0; }
@@ -749,7 +755,14 @@ video.lavoro__foto { width: 100%; background: #000; }
 .lavoro__titolo a:hover { color: var(--terracotta); }
 .lavoro__link { display: flex; flex-wrap: wrap; gap: 6px 28px; margin: 0; }
 .lavoro__link .entry__more { color: var(--ink); text-decoration: none; }
-.lavori + .home-sezioni { padding-top: clamp(56px, 7vw, 96px); }
+/* titolo sopra i cinque disegni delle sezioni del diario */
+.home-sezioni__titolo {
+  max-width: var(--max); margin: 0 auto; padding: clamp(56px, 7vw, 96px) var(--gutter) 0; text-align: center;
+  font-family: var(--hand); font-weight: 400; font-size: clamp(28px, 3vw, 40px); line-height: 1.2;
+}
+.home-sezioni__titolo a { color: var(--ink); text-decoration: none; }
+.home-sezioni__titolo a:hover { color: var(--terracotta); }
+.home-sezioni__titolo + .home-sezioni { padding-top: clamp(28px, 4vw, 48px); }
 /* didascalie delle foto in fila e accanto al testo (misure, materiale...) */
 .blk-fila figure { margin: 0; }
 .blk-fila figcaption, .blk-fototesto figcaption { margin-top: 8px; text-align: center; font-family: var(--hand); font-size: 17px; line-height: 1.35; color: var(--ink-soft); }
@@ -761,6 +774,9 @@ video.lavoro__foto { width: 100%; background: #000; }
   margin: 0 auto; font-family: var(--hand); font-size: clamp(17px, 4.4vw, 31px); line-height: 1.35;
   letter-spacing: .04em; text-transform: uppercase; color: var(--ink);
 }
+.servizi__chi { margin: 14px auto 0; font-size: clamp(16px, 1.6vw, 19px); color: var(--ink-soft); }
+.servizi__chi a { color: var(--terracotta); }
+.servizi__invito { margin: 10px 0 0; font-family: var(--hand); font-size: clamp(16px, 1.6vw, 19px); color: var(--ink-soft); }
 .servizi__bottoni {
   list-style: none; margin: clamp(28px, 4vw, 52px) auto 0; padding: 0; max-width: 900px;
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px;
