@@ -19,7 +19,7 @@ Il sito di **Caterina Santambrogio**, illustratrice (Pordenone). Lo segue **Vale
   - la frase "Storie disegnate, tracce di natura e oggetti dipinti a mano" e i tre bottoni **Illustro · Insegno · Creo oggetti** (`contenuti/home.json`, nell'editor alla voce Home): ognuno apre sotto la fila una scheda breve con le informazioni pratiche, foto e pulsanti. Il bottone dipinto è ritagliato da `IMMAGINI e TESTI/BOTTONE.png` (`bottone-servizi.webp`); il nome può diventare la scritta a mano di Caterina (campo "Nome scritto a mano"). Collaborazioni resta solo nel menu;
   - la fascia **Lavori in corso**;
   - i cinque disegni delle sezioni del Diario.
-- **Chi è Baruch**: testo e foto di Caterina.
+- **Chi è Baruch**: testo e foto di Caterina. Il piccolo Baruch sulla testa di Caterina è staccato dalla foto (`sito/assets/img/chi/baruch-sulla-testa.webp`, con il corpo allungato dietro i capelli) sopra `caterina-ritratto-senza-baruch.webp`: spunta da dietro lo chignon, saluta e salta (CSS `.cate__baruch`, il `clip-path` segue il bordo dei capelli).
 - **Diario**, con cinque sezioni (in `sorgenti/diario.py`):
   - Mondi illustrati (i progetti su commissione);
   - Le avventure di Baruch;
