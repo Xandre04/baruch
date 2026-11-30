@@ -170,7 +170,7 @@ def page(file, key, title, desc, main, footer_scrivimi=True, extra="", preload="
     if up:
         # i percorsi sono scritti dalla radice del sito: nelle sottocartelle risalgono
         local = r"(?![a-z][a-z0-9+.-]*:|#|/|\.\./)"
-        html = re.sub(r'((?:href|src|data-full|action)=")' + local, r"\1" + up, html)
+        html = re.sub(r'((?:href|src|data-full|action|poster)=")' + local, r"\1" + up, html)
         html = re.sub(r'((?:srcset|imagesrcset)="|, )(?=assets/)', r"\1" + up, html)
     (SITO / file).parent.mkdir(parents=True, exist_ok=True)
     (SITO / file).write_text(html, encoding="utf-8", newline="\n")
@@ -801,9 +801,12 @@ for a in annunci():
     sub = f'\n        <p class="article__sub">{in_linea(a["testo"])}</p>' if a.get("testo") else ""
     cover = (f'\n      <figure class="article__cover reveal">{pic(a["foto"], a.get("foto_alt") or "", lazy=False, sizes="(max-width: 1040px) 100vw, 1000px")}</figure>'
              if a.get("foto") else "")
+    video = blocco({"tipo": "video", "video": a.get("video"), "descrizione": a.get("video_descrizione"), "larghezza": "larga",
+                    "copertina": a.get("foto") if a.get("video_in_home") else ""}, a["titolo"])
+    if a.get("video") and a.get("video_in_home"):   # il video è il protagonista anche qui: in alto al posto della foto, che gli fa da anteprima
+        cover, video = "\n" + video, ""
     foto = [f for f in (a.get("immagini") or []) if f]
     galleria = blocco({"tipo": "galleria", "immagini": foto, "colonne": "2" if len(foto) < 3 else "3"}, a["titolo"])
-    video = blocco({"tipo": "video", "video": a.get("video"), "descrizione": a.get("video_descrizione"), "larghezza": "larga"}, a["titolo"])
     iscrizione = f'\n        <p class="lavoro__link">{link_iscrizione(a)}</p>' if a.get("link") else ""
     page(
         url_lavoro(a), "lavori",

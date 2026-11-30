@@ -1,6 +1,21 @@
 {
   "annunci": [
     {
+      "titolo": "Laboratori di Natale per bambini, 4 e 11 dicembre",
+      "quando": "Venerdì 4 e 11 dicembre, dalle 16.30 alle 18.30",
+      "testo": "Presso la biblioteca Librolandia, a Sant’Antonio di Porcia.\nDue nuovi laboratori a tema Natale per i bambini della primaria. Prenotazione obbligatoria.",
+      "dettagli": "- **Quando**: venerdì 4 e venerdì 11 dicembre, dalle 16.30 alle 18.30\n- **Dove**: biblioteca Librolandia, nella scuola primaria “don Lorenzo Milani”, via Lazio 27, Sant’Antonio di Porcia\n- **Con**: Caterina Santambrogio\n- **Per chi**: bambini della scuola primaria, a numero chiuso\n\nDue pomeriggi tra colore e manualità per dare vita a un personaggio di Natale.\n\n- L’iscrizione comprende tutte e due le date, 4 e 11 dicembre.\n- **Costo**: 40€ per i due laboratori, materiale compreso.\n- Chi non ha ancora la tessera associativa aggiunge 10€.\n- **Prenotazione obbligatoria**: scrivimi una mail a [illustraremondi@gmail.com](mailto:illustraremondi@gmail.com).",
+      "foto": "/contenuti/media/laboratori-natale-dicembre-2026.jpg",
+      "foto_alt": "Un personaggio di Natale dipinto a mano, con il cappuccio a orecchie e le ali di foglie, appeso a un filo",
+      "immagini": [],
+      "video": "/assets/video/laboratori-natale-dicembre-2026.mp4",
+      "video_descrizione": "LABORATORI DI NATALE · VENERDÌ 4 E 11 DICEMBRE · DALLE 16.30 ALLE 18.30 · LIBROLANDIA, SANT’ANTONIO DI PORCIA · PRENOTAZIONE OBBLIGATORIA",
+      "video_in_home": true,
+      "link": "mailto:illustraremondi@gmail.com?subject=Iscrizione%20laboratori%20di%20Natale%204%20e%2011%20dicembre",
+      "link_testo": "Scrivimi per prenotare",
+      "fino_al": "2026-12-11"
+    },
+    {
       "titolo": "Laboratori natalizi per bambini",
       "quando": "20-27 novembre, dalle 16.30 alle 18.30",
       "testo": "Presso la biblioteca Librolandia.\nL’associazione Don Chisciotte propone laboratori tema Natale.",

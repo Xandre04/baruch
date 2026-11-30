@@ -200,7 +200,7 @@ collections:
                 widget: boolean
                 required: false
                 default: false
-                hint: Spenta, in home si vede la foto di copertina e il video sta nella pagina. Accesa, in home si vede il video (la foto fa da anteprima).
+                hint: Spenta, in home si vede la foto di copertina e il video sta nella pagina. Accesa, il video si vede in home e in alto nella pagina (la foto fa da anteprima).
               - name: link
                 label: Link
                 widget: string
